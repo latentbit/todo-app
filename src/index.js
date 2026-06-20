@@ -1,2 +1,9 @@
 import "./styles.css";
-import {Task, Project} from "./barrel.js";
+import {
+    Task, 
+    Project,
+    validateDate,
+    validateString,
+} from "./barrel.js";
+
+console.log(validateDate(new Date()))
