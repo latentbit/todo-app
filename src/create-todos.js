@@ -1,13 +1,38 @@
-class Project {
-    constructor(name = "Project", description = undefined) {
+function validateString(...input) {
+    return input.every( item => 
+        typeof item === 'string' && item.trim() !== ''
+    )
+}
+
+function validateDate(input) {
+    if (input instanceof Date) {
+        if (isNaN(input.getTime())) {
+            return false;
+        } else {
+            return true;
+        }
+    } else {
+        return false;
+    }
+}
+
+export class Project {
+    constructor(name = "project", description = undefined) {
         this.name = name;
         this.description = description;
         this.tasks = [];
     }
+
+    addTask(name = "task", dueDate = undefined, description = undefined) {
+        if (!validateString(name)) return 'Invalid name.';
+        if (!validateDate(dueDate)) return 'Invalid date.';
+        if (description !== undefined && !validateString(description)) return 'Invalid description.';
+        this.tasks.push(new Task(name, dueDate, description))
+    }
 }
 
 class Task {
-    constructor(name = "Task", dueDate = undefined, description = undefined) {
+    constructor(name, dueDate, description) {
         this.name = name
         this.dueDate = dueDate;
         this.description = description;
@@ -18,7 +43,7 @@ class Task {
         const dueDate = this.dueDate;
 
         if (dueDate === undefined) {
-            return 'No due date!';
+            return 'No due date.';
         } else if (dueDate - currentTime < 0) {
             return 'Task ended.';
         } else {
@@ -37,5 +62,3 @@ class Task {
         }
     }
 }
-
-export {Task, Project};

@@ -1,2 +1,2 @@
-export {Task, Project} from "./create-todos.js";
-export {validateString, validateDate} from "./todos-control.js"
+export {Project} from "./create-todos.js";
+export {Todo} from "./todos-control.js"

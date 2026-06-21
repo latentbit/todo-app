@@ -1,9 +1,8 @@
 import "./styles.css";
+
 import {
-    Task, 
     Project,
-    validateDate,
-    validateString,
+    Todo,
 } from "./barrel.js";
 
-console.log(validateDate(new Date()))
+const todoController = Todo();
