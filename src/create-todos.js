@@ -29,6 +29,18 @@ export class Project {
         if (description !== undefined && !validateString(description)) return 'Invalid description.';
         this.tasks.push(new Task(name, dueDate, description))
     }
+
+    get priorityNumber() {
+        if (this.tasks.length === 0) return 0;
+        return this.tasks.reduce(
+            function(accumulator, task) {
+                const deadline = task.remainingTime || 0;
+                const number = parseInt(deadline.join(''));
+                if (number > accumulator) return number;
+                return accumulator;
+            }, 0
+        )
+    }
 }
 
 class Task {
@@ -43,9 +55,9 @@ class Task {
         const dueDate = this.dueDate;
 
         if (dueDate === undefined) {
-            return 'No due date.';
+            return undefined;
         } else if (dueDate - currentTime < 0) {
-            return 'Task ended.';
+            return undefined;
         } else {
             const timeLeft = [0, 0, 0, 0]; // years/days/hours...
             const timeAlgorithm = [3.154e+10, 8.64e+7, 3.6e+6, 60000];
@@ -58,7 +70,7 @@ class Task {
                 }
             })
 
-            return `${timeLeft[0]} years, ${timeLeft[1]} days, ${timeLeft[2]} hours, ${timeLeft[3]} minutes.`;
+            return timeLeft;
         }
     }
 }
