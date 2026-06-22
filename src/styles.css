@@ -1,9 +1,17 @@
 @font-face {
     font-family: 'Sour Gummy';
-    src: url('./assets/SourGummy-Black.woff2') format('woff2'),
-        url('./assets/SourGummy-Black.woff') format('woff');
-    font-weight: 900;
+    src: url('./assets/fonts/SourGummy-VariableFont_wdth\,wght.woff2') format('woff2'),
+        url(./assets/fonts/SourGummy-VariableFont_wdth\,wght.woff) format('woff');
+    font-weight: 100 1000;
     font-style: normal;
+    font-display: swap;
+}
+
+@font-face {
+    font-family: 'Sour Gummy';
+    src: url(./assets/fonts/SourGummy-Italic-VariableFont_wdth\,wght.woff2) format('woff2'),
+        url(./assets/fonts/SourGummy-Italic-VariableFont_wdth\,wght.woff) format('woff');
+    font-style: italic;
     font-display: swap;
 }
 
@@ -14,6 +22,41 @@
     font-family: 'Sour Gummy', Verdana, Geneva, Tahoma, sans-serif;
 }
 
-body {
-    background-color: rgb(152, 14, 14);
+:root {
+    --main-color: rgb(165, 31, 1);
+    --secondary-color: rgb(255, 223, 118);
+    --accent-color: rgba(255, 226, 129, 0.596);
+    --text-dark-color: rgb(84, 43, 24);
 }
+
+body {
+    background-color: var(--main-color);
+    display: flex;
+    width: 100vw;
+    min-height: 100dvh;
+    justify-content: center;
+    align-items: flex-start;
+    padding-top: 100px;
+    gap: 20px;
+    flex-wrap: wrap;
+}
+
+body > div {
+    box-shadow: 0 0 8px var(--accent-color);
+    width: min(450px, 80vw);
+    background-color: white;
+    padding: 20px;
+    min-height: 400px;
+    border-radius: 20px;
+    color: var(--text-dark-color);
+}
+
+.left-page h1 {
+    background-color: var(--secondary-color);
+    color: var(--text-dark-color);
+    padding: 8px 0;
+    text-align: center;
+    font-weight: 1000;
+    font-size: 2.2rem;
+}
+
