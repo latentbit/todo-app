@@ -6,9 +6,8 @@ function Todo() {
     function arrangeStorage(storageArr) {
         if (storageArr.length > 1) {
             storageArr.sort((a, b) => {
-                const aPriority = a.priorityNumber;
-                const bPriority = b.priorityNumber;
-                return aPriority - bPriority;
+                if (a.priorityNumber === 0) return 1;
+                return a.priorityNumber - b.priorityNumber;
             })
         }
     }
