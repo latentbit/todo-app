@@ -1,5 +1,3 @@
-import { Project } from "./barrel.js";
-
 function Todo() {
     let storage = [];
 

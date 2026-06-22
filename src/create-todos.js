@@ -41,6 +41,19 @@ export class Project {
             }, 0
         )
     }
+
+    arrangeTasks() {
+        this.tasks.sort((taskA, taskB) => {
+            const aPriority = taskA.remainingTime.join('');
+            const bPriority = taskB.remainingTime.join('');
+
+            if (taskA.remainingTime.join('') === 0) {
+                return 1;
+            } else {
+                return aPriority - bPriority;
+            }
+        })
+    }
 }
 
 class Task {
@@ -56,7 +69,7 @@ class Task {
 
         if (dueDate === undefined) {
             return undefined;
-        } else if (dueDate - currentTime < 0) { // if due date passed
+        } else if (dueDate - currentTime <= 0) { // if due date passed
             return undefined;
         } else {
             const timeLeft = [0, 0, 0, 0]; // years/days/hours...
