@@ -56,7 +56,7 @@ class Task {
 
         if (dueDate === undefined) {
             return undefined;
-        } else if (dueDate - currentTime < 0) {
+        } else if (dueDate - currentTime < 0) { // if due date passed
             return undefined;
         } else {
             const timeLeft = [0, 0, 0, 0]; // years/days/hours...
